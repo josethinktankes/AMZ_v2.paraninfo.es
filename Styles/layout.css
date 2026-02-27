@@ -1,0 +1,199 @@
+﻿html, body, div, h1, h2, h3, h4, h5, h6, p, img, dl, dt, dd, ol, ul, li, table, tr, td, form, object, embed, article, aside, canvas, command, details, fieldset, figcaption, figure, footer, group, header, hgroup, legend, mark, menu, meter, nav, output, progress, section, summary, time, audio, video {
+            border: 0 none;
+            margin: 0;
+            padding: 0;
+        }
+        
+body{
+margin:0;
+padding:0;
+line-height: 1.5em;
+font-family: Arial;
+font-size: 12px;
+}
+
+b{font-size: 110%;}
+em{color: red;}
+
+
+/* INICIO HEADER */
+
+#topsection{
+    background: #fff;
+    height: 30px; /*Height of top section*/
+    color: #000;
+}
+
+#topsection h1{
+    margin: 0;
+    padding-top: 15px;
+}
+
+#topsection .login
+{
+    float:right;   
+    line-height: 25px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#topsection .login UL
+{
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#topsection .login UL LI
+{
+    float: right;
+}
+
+#topsection .login UL LI A
+{
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: normal;
+    
+}
+
+#logosection{
+    background: #f3f3f3;
+    background: -webkit-gradient(linear,0% 40%,0% 70%,from(#F5F5F5),to(#F1F1F1));
+    background: -moz-linear-gradient(linear,0% 40%,0% 70%,from(#F5F5F5),to(#F1F1F1));
+    height: 50px; /*Height of top section*/
+    color: #FFFFFF;
+    border-bottom: 1px solid #eeeeee;
+    border-top: 1px solid #eeeeee;
+    padding:15px;
+}
+
+#logosection .logo{
+margin: 0;
+padding-top: 12px;
+}
+
+#actionssection{
+background: #FFF;
+height: 50px; /*Height of top section*/
+color: #000000;
+border-bottom: 1px solid #eeeeee;
+}
+
+#actionssection h1 {
+            font-size: 20px;
+            padding-top: 12px;
+            font-weight: normal;
+            line-height: 20px;
+            padding-bottom: 20px;
+            padding-left: 15px;
+            color: Red;
+    color: -webkit-gradient(linear, left top, left bottom, from(#f36c4d), to(#ef3e29));
+    color: -moz-linear-gradient(top, #f36c4d, #ef3e29);
+    color: -ms-linear-gradient(top, #f36c4d, #ef3e29);
+    color: -o-linear-gradient(top, #f36c4d, #ef3e29);
+        }
+        
+ #actionssection .exchangeRatio{
+float: right;
+margin-top: 10px;
+font-weight:bold;
+}
+
+/* FIN HEADER */
+
+
+#contentwrapper{
+float: left;
+width: 100%;
+background: #fff;
+    background: -webkit-gradient(linear,0% 40%,0% 70%,from(#F5F5F5),to(#F1F1F1));
+    background: -moz-linear-gradient(linear,0% 40%,0% 70%,from(#F5F5F5),to(#F1F1F1));
+    
+}
+
+#contentcolumn{
+margin-left: 215px; /*Set left margin to LeftColumnWidth*/
+border-left: none;
+min-height: 500px;
+  height: auto !important;
+  height: 500px;
+  background: #fff;
+  padding-bottom: 20px;
+}
+
+
+#contentcolumn h1 {
+    font-size: 25px;
+    padding-top: 15px;
+    font-weight: normal;
+    line-height: 24px;
+    padding-bottom: 20px;
+    color: #f36c4d;
+    color: -webkit-gradient(linear, left top, left bottom, from(#f36c4d), to(#ef3e29));
+    color: -moz-linear-gradient(top, #f36c4d, #ef3e29);
+    color: -ms-linear-gradient(top, #f36c4d, #ef3e29);
+    color: -o-linear-gradient(top, #f36c4d, #ef3e29);
+}
+        
+#contentcolumn h3 {
+    font-size: 18px;
+    padding-top: 15px;
+    font-weight: normal;
+    line-height: 18px;
+    padding-bottom: 20px;
+}        
+        
+#contentcolumn p {
+    line-height: 17px;
+    margin: 0 0 1em;
+}
+
+#leftcolumn{
+    float: left;
+    width: 200px; /*Width of left column*/
+    margin-left: -100%;
+    background-color: #fff;
+    padding-left: 15px;
+}
+
+#footer {
+             border-top: 1px solid #999;
+    bottom: 0;
+    height: 35px;
+    overflow: hidden;
+    
+    
+    width: 100%;
+        }
+        
+        #footer_content {
+            font-size: 0.85em;
+    line-height: 0;
+    padding-top: 9px;
+    white-space: nowrap;
+    padding-left:44px;
+        }
+        
+        #footer_content ul
+        {
+            color: #999999;
+    float: left;
+    max-width: 80%;
+    line-height: 17px;
+    list-style: none outside none;
+    margin: 0 0 1em;
+            }
+        
+        #footer_content ul li {
+            display: inline;
+            padding: 0 1.5em 0 0;
+            margin: 0 0 0.5em;
+        }
+
+.innertube{
+margin-left: 10px; /*Margins for inner DIV inside each column (to provide padding)*/
+margin-right: 10px;
+margin-top: 0;
+margin-bottom: 0;
+}

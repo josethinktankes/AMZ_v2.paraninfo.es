@@ -1,0 +1,111 @@
+﻿/* HEADING */
+
+h1
+{
+    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+    color: #F36C4D;
+    font-size: 25px;
+    font-weight: normal;
+    line-height: 24px;
+    
+}
+
+h1 small
+{
+    font-size: 14px;
+    }
+
+h2
+{
+    font-size: 18px;
+    font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+    }
+
+
+
+/* FORMS */
+
+.form-horizontal .control-group .control-label
+{
+    width: 200px;
+    font-weight: bold;
+}
+
+.form-horizontal .control-group .controls
+{
+    margin-left: 240px;
+    }
+    
+.form-horizontal .control-group .controls .help-block
+{
+    font-size: 11px;
+    }
+    
+    
+/* NAVBAR*/
+
+.navbar .navbar-inner .brand
+{
+    font-family: Raleway;
+    font-size: 30px;
+    color: #000;
+    }
+    
+    
+.navbar-inner {
+    background-color: #FAFAFA;
+    border: none;
+    border-bottom: 1px solid #D4D4D4;
+    border-radius: 0;
+    background-image: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.067);
+    height: 50px;
+    min-height: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+}
+
+.navbar.table-filters .navbar-inner
+{
+    margin: 0;
+    margin-top: 15px;
+    border-bottom: 1px solid #D4D4D4;
+    border-top: 1px solid #D4D4D4;
+    background-color: #EBEBEB;
+    }
+
+
+/* LAYOUT  */
+footer
+{
+    padding: 0;
+    margin: 0;
+    margin-top: 50px;
+    padding-top: 15px;
+    background-color: #FAFAFA;
+    border-top: 1px solid #D4D4D4;
+}
+
+footer .container
+{
+    padding: 0;
+    margin: 0;
+}
+
+
+/* TABLES */
+
+.table.text-smaller
+{
+    font-size: 11px;
+    }
+    
+    
+    
+/* LABELS */
+
+.label
+{
+    cursor: help;
+    }

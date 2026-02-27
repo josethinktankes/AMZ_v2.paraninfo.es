@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using AmazonRepricingClasses.BLL;
+using AmazonRepricingClasses.DTO;
+
+public partial class RefreshAllLowPrices : System.Web.UI.Page
+{
+    private User _activeUser
+    {
+        get { return (User)Session["ActiveUser"]; }
+    }
+
+    private Destination _activeDestination
+    {
+        get { return (Destination)Session["ActiveDestination"]; }
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+    }
+
+    protected void LNK_RefreshLowPrices_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            int errorCount = 0;
+            ProductBLL bll = new ProductBLL(_activeUser.Seller, _activeDestination);
+            List<Product> products = bll.ListAll();
+
+            foreach (Product product in products)
+            {
+                try
+                {
+                    decimal lowPrice = bll.GetLowestPrice(product.Sku);
+                    decimal standardPrice = bll.GetRegularPrice(product.Sku);
+
+                    bll.UpdateLowPrice(product.Sku, lowPrice);
+                    bll.UpdateStandardPrice(product.Sku, standardPrice);
+                }
+                catch(Exception ex)
+                {
+                    errorCount ++;
+                }
+            }
+
+            Notificador.Mostrar("Se han procesado " + products.Count + " productos. Errores: " + errorCount.ToString());
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.Message);
+        }
+    }
+}

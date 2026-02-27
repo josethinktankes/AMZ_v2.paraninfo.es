@@ -1,0 +1,89 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/DefaultLayout.master" AutoEventWireup="true" CodeFile="IntegrateDestination.aspx.cs" Inherits="IntegrateDestination" %>
+<%@ Register src="UserControls/Notificador.ascx" tagname="Notificador" tagprefix="uc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+<link href="Styles/ctabuttons.css" rel="stylesheet" />
+<style>
+h2
+        {
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+    
+    p
+    {
+        font-size: 13px;
+        font-weight: normal;
+        }
+        
+        hr
+        {
+            border: 1px dotted #ccc;
+            }
+        </style>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+
+<uc1:Notificador ID="Notificador" runat="server" />
+<div class="innertube">
+    <h1>Integración Productos-Mercado</h1>
+    <p>Utilice las acciones que se presentan a continuación para realizar actualizaciones de los datos de sus productos en el mercado seleccionado. Estas herramientas se basan en la herramienta AMTU de amazon que entrega ficheros con formatos especificos XML. Los procesos son asincronos por lo que no verá los cambios inmediatamente sino con retardo indeterminado no superior a 24 horas.</p>
+    <p>Recuerde que toda la informacion referente al producto excepto el precio venta / mercado se obtiene a partir de la carga de datos a traves de fichero CSV que Ud. debería ya haber ejecutado.</p>
+    <hr />
+    <h2>1. Selecciona la operación</h2>
+    <p>Selecciona el tipo de información que deseas comunicar al mercado activo</p>
+    <asp:DropDownList ID="DDL_FeedType" runat="server" AutoPostBack="true" OnSelectedIndexChanged="DDL_FeedType_SelectedIndexChanged"></asp:DropDownList>
+
+    <hr />
+    <h2>2. Selecciona los filtros deseados</h2>
+    <p>Selecciona el proveedor y el estado del producto para decidir que información deseas comunicar al mercado activo. Pulsando sobre el botón <i>Calcular volumen de productos</i> podrás obtener la información de cuantos productos se enviarían al mercado que cumplen las condiciones de los filtros.</p>
+    <table>
+        <tr>
+            <th>Proveedor</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+        <tr>
+            <td><asp:DropDownList ID="DDL_Providers" runat="server"></asp:DropDownList></td>
+            <td><asp:DropDownList ID="DDL_Status" runat="server"></asp:DropDownList></td>
+            <td><asp:LinkButton ID="LNK_CalculateFeedSize" runat="server" CssClass="button" Text="Calcular volumen de productos" OnClick="LNK_CalculateFeedSize_Click"></asp:LinkButton></td>
+        </tr>
+    </table>
+    <hr />
+    <h2>3. Enviar feed</h2>
+    <p>Pulse a continuación para enviar la información al mercado activo.</p>
+    <asp:LinkButton ID="LNK_SendSelectedFeed" runat="server" CssClass="button" Text="Notificar a Amazon" OnClick="LNK_SendSelectedFeed_Click"></asp:LinkButton>
+
+
+    <%--
+    <h2>Productos</h2>
+    <p>Utilice esta opcion para subir todos los productos productos ya sean nuevos o ya publicados en la plataforma. Los productos existentes actualizarán su informacion y los nuevos se darán de alta. Esta tarea solo actua sobre la información del producto; datos como Titulo, Descripcion, etc.</p>
+    <p><asp:LinkButton ID="LNK_GetProductFeed" runat="server" CssClass="button" Text="Generar Feed completo de productos" OnClick="LNK_GetProductFeed_Click"></asp:LinkButton></p>
+    
+    <br />
+    <p>Utilice esta opción para subir unicamente los productos no publicados, es decir, aquellos que son nuevos o que no pudieron integrarse en amazon en previos feeds de producto.</p>
+    <p><asp:LinkButton ID="LNK_GetProductInactiveFeed" runat="server" CssClass="button" Text="Generar Feed de productos nuevos " OnClick="LNK_GetProductInactiveFeed_Click"></asp:LinkButton></p>
+    
+    <div>
+    <h2>Inventario</h2>
+    <p>Esta opcion actualizará los valores de stock de sus productos. Recuerde que un producto sin stock en amazon pasa a estado Inactivo y por tanto deja de estar a la venta.</p>
+    <asp:LinkButton ID="LNK_GetInventoryFeed" runat="server" CssClass="button" Text="Generar Feed de inventario" OnClick="LNK_GetInventoryFeed_Click"></asp:LinkButton>
+    <hr />
+    
+    </div>
+
+    <h2>Imagenes</h2>
+    <p>La imagen pricipal de sus productos puede ayudar a mejorar sus ventas. Ejecute esta accion para subir las imagenes al mercado seleccionado.</p>
+    <asp:LinkButton ID="LNK_GetImageFeed" runat="server" CssClass="button" Text="Generar Feed de imagenes" OnClick="LNK_GetImageFeed_Click"></asp:LinkButton>
+
+    <div style="display:none">
+    <h2>Precios</h2>
+    <p>Actualice los precios venta de sus preductos en base a los datos del apartado Configuracion de mercados donde se definen los parametros de Repricing.</p>
+    <p style="color: red">¡ATENCION! Esta operacion tiene un retardo importante ya que antes de generar el fichero actuliza la informacion de precio venta y mejor precio venta asociados al producto del mercado seleccionado. Espere sin tocar nada hasta que aparezca el mensaje de fin de proceso.</p>
+    <asp:LinkButton ID="LNK_GetPriceFeed" runat="server" CssClass="button" Text="Generar Feed de precios" OnClick="LNK_GetPriceFeed_Click"></asp:LinkButton>
+    </div>--%>
+</div>
+
+</asp:Content>
+

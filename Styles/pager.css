@@ -1,0 +1,60 @@
+﻿#PagerContainer
+{
+    margin-top: 10px;
+    padding-left: 10px;
+    }
+
+UL.pager
+{
+    
+}
+    
+UL.pager LI
+{
+    display: inline;
+    margin-right: 12px;
+}
+
+UL.pager LI A
+{
+    color: #1122CC;
+    text-decoration: none;
+}
+
+UL.pager LI A:hover
+{
+    color: #1122CC;
+    text-decoration: underline;
+}
+
+UL.pager LI A:visited
+{
+    color: #1122CC;
+    text-decoration: none;
+}
+
+UL.pager LI.selected A
+{
+    color: #000;
+    text-decoration: none;
+}
+
+UL.pager LI.selected A:hover
+{
+    color: #000;
+    text-decoration: none;
+}
+
+UL.pager LI.selected A:visited
+{
+    color: #000;
+    text-decoration: none;
+}
+
+
+#PagerSummaryContainer SPAN.resumen-paginacion
+{
+    font-size: 11px;
+    color: #666;
+    margin-top: 10px;
+}

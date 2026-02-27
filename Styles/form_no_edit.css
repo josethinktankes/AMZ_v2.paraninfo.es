@@ -1,0 +1,31 @@
+﻿.form_detail
+{}
+
+.form_detail .error
+{
+    color: Red;
+    font-size: 12px;
+    padding-left: 10px;
+}
+
+
+.form_detail label
+{
+    width: 130px;    
+    float:left;
+    line-height: 20px;
+    color: #333;
+    font-weight: bold;
+    margin-left: 15px;
+    font-size: 12px;
+    padding-top: 6px;
+}
+
+.form_detail input[type="email"], input[type="number"], input[type="password"], input[type="tel"], input[type="text"], input[type="url"] {
+            border: none;
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+            font-size: 12px;
+            width: 50%;
+        }

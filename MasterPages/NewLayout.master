@@ -1,0 +1,108 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="NewLayout.master.cs"
+    Inherits="MasterPages_NewLayout" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="robots" content="noindex">
+   
+    <link href="../bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../bootstrap/css/hacking-bootstrap.css" rel="stylesheet" type="text/css" />
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.8.1.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    
+
+    <script src="../bootstrap/js/pending/bootstrap-dropdown.js"
+        type="text/javascript"></script>
+
+    <link href="http://fonts.googleapis.com/css?family=Raleway" type="text/css" rel="stylesheet" />
+    
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div class="navbar">
+        <div class="navbar-inner">
+            <%--<a class="brand" href="ListDestinations.aspx">
+                <asp:Label ID="LBL_SellerName" runat="server" /></a>--%>
+            <ul class="nav">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle brand" data-toggle="dropdown">
+                    <asp:Label ID="LBL_SellerName" runat="server" />
+                    <b class="caret"></b></a>
+                    <asp:Repeater runat="server" ID="RPT_Sellers" OnItemDataBound="RPT_Sellers_OnItemDataBound" OnItemCommand="RPT_Sellers_OnItemCommand">
+                        <HeaderTemplate><ul class="dropdown-menu">
+                            </HeaderTemplate>
+                        <ItemTemplate>
+                            <li><asp:LinkButton runat="server" ID="LNK_ChangeSeller" CommandName="ChangeSeller"></asp:LinkButton></li>
+                            <li class="divider"></li>
+                        </ItemTemplate>
+                        <FooterTemplate></ul></FooterTemplate>
+                    </asp:Repeater>
+                </li>
+            </ul>
+            <ul class="nav nav-pills">
+<%--                <li><a href="ListDestinations.aspx">Mercados</a> </li>--%>
+                <li><a href="ficherosSINLI.aspx">Ficheros SINLI</a></li>
+                <li><a href="ListProvidersGlobal.aspx">Proveedores</a></li>
+                <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">Estado Ficheros
+                    <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="reviseImports.aspx"><i class="icon-large icon-info-sign"></i> Estado importaciones</a></li>
+                        <li class="divider"></li>
+                        <li><a href="reviseImportsProviders.aspx"><i class="icon-large icon-info-sign"></i> Estado importaciones por proveedor</a></li>
+                        <li class="divider"></li>
+                        <li><a href="reviseStockSincronize.aspx"><i class="icon-large icon-info-sign"></i> Sincronización de stocks activos</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">Impuestos
+                    <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="categoria.aspx"><i class="icon-large icon-info-sign"></i> Categorias</a></li>
+                        <li class="divider"></li>
+                        <li><a href="impuestoPais.aspx"><i class="icon-large icon-info-sign"></i> Datos por pais</a></li>
+                        <li class="divider"></li>
+                        <li><a href="impuestoPaisCategoria.aspx"><i class="icon-large icon-info-sign"></i> Relación Impuesto-Categoria</a></li>
+                    </ul>
+                </li>
+
+                
+            </ul>
+            <div class="navbar-form pull-right">
+                <ul class="nav">
+                    <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <asp:Literal ID="LIT_Usuario" runat="server"></asp:Literal>
+                        <b class="caret"></b></a>
+                        <ul class="dropdown-menu">
+<%--                            <li><a href="EditSeller.aspx"><i class="icon-xlarge icon-cog"></i>Configuración vendedor</a></li>
+                            <li class="divider"></li>--%>
+                            <li><a href="Default.aspx"><i class="icon-xlarge icon-home"></i> Inicio</a></li>
+                            <li class="divider"></li>
+                            <li><a href="Logout.aspx"><i class="icon-xlarge icon-off"></i>Cerrar sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row-fluid">
+        
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </div>
+    <footer>
+                <div class="container-fluid">
+                    <p>&copy think-tank 2012</p>
+                </div>
+            </footer>
+    </form>
+
+    
+</body>
+</html>

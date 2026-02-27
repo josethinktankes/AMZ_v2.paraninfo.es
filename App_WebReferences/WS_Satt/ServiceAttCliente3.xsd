@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/TT_SAttCliente" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/TT_SAttCliente" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="SolicitudInserccionPedido">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cliente" nillable="true" type="tns:ClienteSATT" />
+      <xs:element minOccurs="0" name="Estado" nillable="true" type="tns:EstadoSATT" />
+      <xs:element minOccurs="0" name="ListadoProductos" nillable="true" type="tns:ArrayOfProductoSATT" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="tns:OrigenSATT" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:PedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudInserccionPedido" nillable="true" type="tns:SolicitudInserccionPedido" />
+  <xs:complexType name="ClienteSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdCliente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPais" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProvincia" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Identificador" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Poblacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="lineapedido" nillable="true" type="tns:ArrayOfLineapedidoSATT" />
+      <xs:element minOccurs="0" name="respuesta" nillable="true" type="tns:ArrayOfRespuestaSATT" />
+      <xs:element minOccurs="0" name="valoracionproducto" nillable="true" type="tns:ArrayOfvaloracionproducto" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ClienteSATT" nillable="true" type="tns:ClienteSATT" />
+  <xs:complexType name="ArrayOfLineapedidoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LineapedidoSATT" nillable="true" type="tns:LineapedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLineapedidoSATT" nillable="true" type="tns:ArrayOfLineapedidoSATT" />
+  <xs:complexType name="LineapedidoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdCliente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdLineaPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="NombreProveedor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="cliente" nillable="true" type="tns:ClienteSATT" />
+      <xs:element minOccurs="0" name="pedido" nillable="true" type="tns:PedidoSATT" />
+      <xs:element minOccurs="0" name="producto" nillable="true" type="tns:ProductoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LineapedidoSATT" nillable="true" type="tns:LineapedidoSATT" />
+  <xs:complexType name="PedidoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoSeguimiento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FechaCreacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaPedido" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaSeguimiento" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IdCliente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdEstado" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="Notificado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NumPedido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsuarioCreacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="estado" nillable="true" type="tns:EstadoSATT" />
+      <xs:element minOccurs="0" name="lineapedido" nillable="true" type="tns:ArrayOfLineapedidoSATT" />
+      <xs:element minOccurs="0" name="valoracionproducto" nillable="true" type="tns:ArrayOfvaloracionproducto" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PedidoSATT" nillable="true" type="tns:PedidoSATT" />
+  <xs:complexType name="EstadoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="notificacion" nillable="true" type="tns:ArrayOfNotificacionSATT" />
+      <xs:element minOccurs="0" name="pedido" nillable="true" type="tns:ArrayOfPedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EstadoSATT" nillable="true" type="tns:EstadoSATT" />
+  <xs:complexType name="ArrayOfNotificacionSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NotificacionSATT" nillable="true" type="tns:NotificacionSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNotificacionSATT" nillable="true" type="tns:ArrayOfNotificacionSATT" />
+  <xs:complexType name="NotificacionSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Body" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmailDestinatario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmailRemitente" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FechaNotificacion" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IdCliente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdEstado" type="xs:int" />
+      <xs:element minOccurs="0" name="IdNotificacion" type="xs:int" />
+      <xs:element minOccurs="0" name="NombreDestinatario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumParametros" type="xs:int" />
+      <xs:element minOccurs="0" name="NumPedido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Subject" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="estado" nillable="true" type="tns:EstadoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificacionSATT" nillable="true" type="tns:NotificacionSATT" />
+  <xs:complexType name="ArrayOfPedidoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PedidoSATT" nillable="true" type="tns:PedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPedidoSATT" nillable="true" type="tns:ArrayOfPedidoSATT" />
+  <xs:complexType name="ArrayOfvaloracionproducto">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="valoracionproducto" nillable="true" type="tns:valoracionproducto" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfvaloracionproducto" nillable="true" type="tns:ArrayOfvaloracionproducto" />
+  <xs:complexType name="valoracionproducto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Ean13" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdCliente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="IdValoracionproducto" type="xs:int" />
+      <xs:element minOccurs="0" name="TextoValoracion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TituloValoracion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Valoracion" type="xs:int" />
+      <xs:element minOccurs="0" name="cliente" nillable="true" type="tns:ClienteSATT" />
+      <xs:element minOccurs="0" name="fechaCreacion" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="nombreValoracion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="pedido" nillable="true" type="tns:PedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="valoracionproducto" nillable="true" type="tns:valoracionproducto" />
+  <xs:complexType name="ProductoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProductoOrigen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdTipoProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="lineapedido" nillable="true" type="tns:ArrayOfLineapedidoSATT" />
+      <xs:element minOccurs="0" name="tipoproducto" nillable="true" type="tns:TipoproductoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductoSATT" nillable="true" type="tns:ProductoSATT" />
+  <xs:complexType name="TipoproductoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdTipoProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="producto" nillable="true" type="tns:ArrayOfProductoSATT" />
+      <xs:element minOccurs="0" name="tipoproductohito" nillable="true" type="tns:ArrayOfTipoproductohitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoproductoSATT" nillable="true" type="tns:TipoproductoSATT" />
+  <xs:complexType name="ArrayOfProductoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProductoSATT" nillable="true" type="tns:ProductoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProductoSATT" nillable="true" type="tns:ArrayOfProductoSATT" />
+  <xs:complexType name="ArrayOfTipoproductohitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TipoproductohitoSATT" nillable="true" type="tns:TipoproductohitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTipoproductohitoSATT" nillable="true" type="tns:ArrayOfTipoproductohitoSATT" />
+  <xs:complexType name="TipoproductohitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdHito" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoProducto" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoProductoHito" type="xs:int" />
+      <xs:element minOccurs="0" name="hito" nillable="true" type="tns:HitoSATT" />
+      <xs:element minOccurs="0" name="tipoproducto" nillable="true" type="tns:TipoproductoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoproductohitoSATT" nillable="true" type="tns:TipoproductohitoSATT" />
+  <xs:complexType name="HitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdHito" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoHito" type="xs:int" />
+      <xs:element minOccurs="0" name="proveedorhito" nillable="true" type="tns:ArrayOfProveedorHitoSATT" />
+      <xs:element minOccurs="0" name="tipoenviodestinohito" nillable="true" type="tns:ArrayOfTipoenvioDestinoHitoSATT" />
+      <xs:element minOccurs="0" name="tipohito" nillable="true" type="tns:TipohitoSATT" />
+      <xs:element minOccurs="0" name="tipoproductohito" nillable="true" type="tns:ArrayOfTipoproductohitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="HitoSATT" nillable="true" type="tns:HitoSATT" />
+  <xs:complexType name="ArrayOfProveedorHitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProveedorHitoSATT" nillable="true" type="tns:ProveedorHitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProveedorHitoSATT" nillable="true" type="tns:ArrayOfProveedorHitoSATT" />
+  <xs:complexType name="ProveedorHitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NombreProveedor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="hito" nillable="true" type="tns:HitoSATT" />
+      <xs:element minOccurs="0" name="idHito" type="xs:int" />
+      <xs:element minOccurs="0" name="idProveedorTipoHito" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProveedorHitoSATT" nillable="true" type="tns:ProveedorHitoSATT" />
+  <xs:complexType name="ArrayOfTipoenvioDestinoHitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TipoenvioDestinoHitoSATT" nillable="true" type="tns:TipoenvioDestinoHitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTipoenvioDestinoHitoSATT" nillable="true" type="tns:ArrayOfTipoenvioDestinoHitoSATT" />
+  <xs:complexType name="TipoenvioDestinoHitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodPaisDestino" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodProvinciaDestino" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdHito" type="xs:int" />
+      <xs:element minOccurs="0" name="IdTipoEnvioDestino" type="xs:int" />
+      <xs:element minOccurs="0" name="TipoEnvio" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="hito" nillable="true" type="tns:HitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipoenvioDestinoHitoSATT" nillable="true" type="tns:TipoenvioDestinoHitoSATT" />
+  <xs:complexType name="TipohitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdTipoHito" type="xs:int" />
+      <xs:element minOccurs="0" name="Valor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="hito" nillable="true" type="tns:ArrayOfHitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TipohitoSATT" nillable="true" type="tns:TipohitoSATT" />
+  <xs:complexType name="ArrayOfHitoSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="HitoSATT" nillable="true" type="tns:HitoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfHitoSATT" nillable="true" type="tns:ArrayOfHitoSATT" />
+  <xs:complexType name="ArrayOfRespuestaSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RespuestaSATT" nillable="true" type="tns:RespuestaSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRespuestaSATT" nillable="true" type="tns:ArrayOfRespuestaSATT" />
+  <xs:complexType name="RespuestaSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdCliente" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPoll" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPregunta" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IdRespuesta" type="xs:int" />
+      <xs:element minOccurs="0" name="TextoLibre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Valoracion" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="cliente" nillable="true" type="tns:ClienteSATT" />
+      <xs:element minOccurs="0" name="poll" nillable="true" type="tns:PollSATT" />
+      <xs:element minOccurs="0" name="pregunta" nillable="true" type="tns:PreguntaSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSATT" nillable="true" type="tns:RespuestaSATT" />
+  <xs:complexType name="PollSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activa" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Cabecera" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cuerpo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdPoll" type="xs:int" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Pie" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="pregunta" nillable="true" type="tns:ArrayOfPreguntaSATT" />
+      <xs:element minOccurs="0" name="respuesta" nillable="true" type="tns:ArrayOfRespuestaSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PollSATT" nillable="true" type="tns:PollSATT" />
+  <xs:complexType name="ArrayOfPreguntaSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PreguntaSATT" nillable="true" type="tns:PreguntaSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPreguntaSATT" nillable="true" type="tns:ArrayOfPreguntaSATT" />
+  <xs:complexType name="PreguntaSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdPoll" type="xs:int" />
+      <xs:element minOccurs="0" name="IdPregunta" type="xs:int" />
+      <xs:element minOccurs="0" name="Texto" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TipoTextoLibre" type="xs:byte" />
+      <xs:element minOccurs="0" name="poll" nillable="true" type="tns:PollSATT" />
+      <xs:element minOccurs="0" name="respuesta" nillable="true" type="tns:ArrayOfRespuestaSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PreguntaSATT" nillable="true" type="tns:PreguntaSATT" />
+  <xs:complexType name="OrigenSATT">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Web" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OrigenSATT" nillable="true" type="tns:OrigenSATT" />
+  <xs:complexType name="RespuestaSolicitudInsercionPedido">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:PedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudInsercionPedido" nillable="true" type="tns:RespuestaSolicitudInsercionPedido" />
+  <xs:complexType name="SolicitudModificacionEstado">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Estado" nillable="true" type="tns:EstadoSATT" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="tns:OrigenSATT" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:PedidoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudModificacionEstado" nillable="true" type="tns:SolicitudModificacionEstado" />
+  <xs:complexType name="RespuestaSolicitudModificacionEstado">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudModificacionEstado" nillable="true" type="tns:RespuestaSolicitudModificacionEstado" />
+  <xs:complexType name="SolicitudConsultarFechaLlegada">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ConStock" nillable="true" type="q1:ArrayOfboolean" />
+      <xs:element minOccurs="0" name="ListadoProductos" nillable="true" type="tns:ArrayOfProductoSATT" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="tns:OrigenSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarFechaLlegada" nillable="true" type="tns:SolicitudConsultarFechaLlegada" />
+  <xs:complexType name="RespuestaSolicitudConsultarFechaLlegada">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FechaLLegada" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudConsultarFechaLlegada" nillable="true" type="tns:RespuestaSolicitudConsultarFechaLlegada" />
+  <xs:complexType name="SolicitudConsultarFechaLlegadaProveedorTipoEnvio">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodPaisDestino" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodProvinciaDestino" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ConStock" nillable="true" type="q2:ArrayOfboolean" />
+      <xs:element minOccurs="0" name="ListadoProductos" nillable="true" type="tns:ArrayOfProductoSATT" />
+      <xs:element minOccurs="0" name="NombreProveedor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="tns:OrigenSATT" />
+      <xs:element minOccurs="0" name="PerteneceUE" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TipoEnvio" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarFechaLlegadaProveedorTipoEnvio" nillable="true" type="tns:SolicitudConsultarFechaLlegadaProveedorTipoEnvio" />
+  <xs:complexType name="SolicitudEnvioComunicacion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Body" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Destinatario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreDestinatario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumPedido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="tns:OrigenSATT" />
+      <xs:element minOccurs="0" name="Remitente" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Subject" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudEnvioComunicacion" nillable="true" type="tns:SolicitudEnvioComunicacion" />
+  <xs:complexType name="RespuestaSolicitudEnvioComunicacion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudEnvioComunicacion" nillable="true" type="tns:RespuestaSolicitudEnvioComunicacion" />
+  <xs:complexType name="SolicitudConsultarOpiniones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ListadoProductos" nillable="true" type="tns:ArrayOfProductoSATT" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarOpiniones" nillable="true" type="tns:SolicitudConsultarOpiniones" />
+  <xs:complexType name="RespuestaSolicitudConsultarOpiniones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+      <xs:element minOccurs="0" name="listadoValoraciones" nillable="true" type="tns:ArrayOfproductoValoraciones" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="skus" nillable="true" type="q3:ArrayOfstring" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudConsultarOpiniones" nillable="true" type="tns:RespuestaSolicitudConsultarOpiniones" />
+  <xs:complexType name="ArrayOfproductoValoraciones">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="productoValoraciones" nillable="true" type="tns:productoValoraciones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfproductoValoraciones" nillable="true" type="tns:ArrayOfproductoValoraciones" />
+  <xs:complexType name="productoValoraciones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="listValoracion" nillable="true" type="tns:ArrayOfvaloracion" />
+      <xs:element minOccurs="0" name="mediaValoraciones" type="xs:double" />
+      <xs:element minOccurs="0" name="numValoraciones" type="xs:int" />
+      <xs:element minOccurs="0" name="sku" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="productoValoraciones" nillable="true" type="tns:productoValoraciones" />
+  <xs:complexType name="ArrayOfvaloracion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="valoracion" nillable="true" type="tns:valoracion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfvaloracion" nillable="true" type="tns:ArrayOfvaloracion" />
+  <xs:complexType name="valoracion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="autor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fecha" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="texto" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="titulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="valor" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="valoracion" nillable="true" type="tns:valoracion" />
+  <xs:complexType name="SolicitudActualizaSeguimiento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CodigoSeguimiento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumPedido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudActualizaSeguimiento" nillable="true" type="tns:SolicitudActualizaSeguimiento" />
+  <xs:complexType name="RespuestaSolicitudActualizaSeguimiento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+      <xs:element minOccurs="0" name="idPedido" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudActualizaSeguimiento" nillable="true" type="tns:RespuestaSolicitudActualizaSeguimiento" />
+  <xs:complexType name="SolicitudObtenerSeguimiento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NumPedido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Origen" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudObtenerSeguimiento" nillable="true" type="tns:SolicitudObtenerSeguimiento" />
+  <xs:complexType name="RespuestaSolicitudObtenerSeguimiento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FechaLLegada" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudObtenerSeguimiento" nillable="true" type="tns:RespuestaSolicitudObtenerSeguimiento" />
+  <xs:complexType name="SolicitudPlantillaEnvio">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NombreProveedor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumDias" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudPlantillaEnvio" nillable="true" type="tns:SolicitudPlantillaEnvio" />
+  <xs:complexType name="RespuestaSolicitudPlantilla">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Exito" type="xs:boolean" />
+      <xs:element minOccurs="0" name="idProveedor" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudPlantilla" nillable="true" type="tns:RespuestaSolicitudPlantilla" />
+</xs:schema>

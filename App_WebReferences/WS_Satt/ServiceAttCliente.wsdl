@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ServiceAttCliente" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" />
+      <xsd:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/TT_SAttCliente" />
+      <xsd:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IServiceAttCliente_HolaMundo_InputMessage">
+    <wsdl:part name="parameters" element="tns:HolaMundo" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_HolaMundo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HolaMundoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_HolaMundo_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q1:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTInsercionPedidoWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTInsercionPedidoWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTInsercionPedidoWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTInsercionPedidoWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTInsercionPedidoWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q2:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTAddPedidoWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTAddPedidoWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTAddPedidoWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTAddPedidoWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTAddPedidoWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q3:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTModificacionEstadoWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTModificacionEstadoWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTModificacionEstadoWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTModificacionEstadoWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTModificacionEstadoWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q4:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarFechaLlegadaWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarFechaLlegadaWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q5:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarFechaLlegadaProveedorTipoEnvioWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarFechaLlegadaProveedorTipoEnvioWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q6:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTEnvioComunicacion_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTEnvioComunicacion" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTEnvioComunicacion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTEnvioComunicacionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTEnvioComunicacion_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q7:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarOpinionesWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarOpinionesWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarOpinionesWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTConsultarOpinionesWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTConsultarOpinionesWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q8:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaSeguimiento_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTActualizaSeguimiento" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaSeguimiento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTActualizaSeguimientoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaSeguimiento_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q9:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTObtenerSeguimientoWS_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTObtenerSeguimientoWS" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTObtenerSeguimientoWS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTObtenerSeguimientoWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTObtenerSeguimientoWS_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q10:CustomException" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaPlantillaEnvio_InputMessage">
+    <wsdl:part name="parameters" element="tns:SATTActualizaPlantillaEnvio" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaPlantillaEnvio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SATTActualizaPlantillaEnvioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServiceAttCliente_SATTActualizaPlantillaEnvio_CustomExceptionFault_FaultMessage">
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" name="detail" element="q11:CustomException" />
+  </wsdl:message>
+  <wsdl:portType name="IServiceAttCliente">
+    <wsdl:operation name="HolaMundo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/HolaMundo" message="tns:IServiceAttCliente_HolaMundo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/HolaMundoResponse" message="tns:IServiceAttCliente_HolaMundo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/HolaMundoCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_HolaMundo_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTInsercionPedidoWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTInsercionPedidoWS" message="tns:IServiceAttCliente_SATTInsercionPedidoWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTInsercionPedidoWSResponse" message="tns:IServiceAttCliente_SATTInsercionPedidoWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTInsercionPedidoWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTInsercionPedidoWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTAddPedidoWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTAddPedidoWS" message="tns:IServiceAttCliente_SATTAddPedidoWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTAddPedidoWSResponse" message="tns:IServiceAttCliente_SATTAddPedidoWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTAddPedidoWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTAddPedidoWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTModificacionEstadoWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTModificacionEstadoWS" message="tns:IServiceAttCliente_SATTModificacionEstadoWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTModificacionEstadoWSResponse" message="tns:IServiceAttCliente_SATTModificacionEstadoWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTModificacionEstadoWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTModificacionEstadoWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarFechaLlegadaWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaWS" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaWSResponse" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarFechaLlegadaProveedorTipoEnvioWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaProveedorTipoEnvioWS" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaProveedorTipoEnvioWSResponse" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaProveedorTipoEnvioWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTConsultarFechaLlegadaProveedorTipoEnvioWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTEnvioComunicacion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTEnvioComunicacion" message="tns:IServiceAttCliente_SATTEnvioComunicacion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTEnvioComunicacionResponse" message="tns:IServiceAttCliente_SATTEnvioComunicacion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTEnvioComunicacionCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTEnvioComunicacion_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarOpinionesWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarOpinionesWS" message="tns:IServiceAttCliente_SATTConsultarOpinionesWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarOpinionesWSResponse" message="tns:IServiceAttCliente_SATTConsultarOpinionesWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTConsultarOpinionesWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTConsultarOpinionesWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTActualizaSeguimiento">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaSeguimiento" message="tns:IServiceAttCliente_SATTActualizaSeguimiento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaSeguimientoResponse" message="tns:IServiceAttCliente_SATTActualizaSeguimiento_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaSeguimientoCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTActualizaSeguimiento_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTObtenerSeguimientoWS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTObtenerSeguimientoWS" message="tns:IServiceAttCliente_SATTObtenerSeguimientoWS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTObtenerSeguimientoWSResponse" message="tns:IServiceAttCliente_SATTObtenerSeguimientoWS_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTObtenerSeguimientoWSCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTObtenerSeguimientoWS_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SATTActualizaPlantillaEnvio">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaPlantillaEnvio" message="tns:IServiceAttCliente_SATTActualizaPlantillaEnvio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaPlantillaEnvioResponse" message="tns:IServiceAttCliente_SATTActualizaPlantillaEnvio_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IServiceAttCliente/SATTActualizaPlantillaEnvioCustomExceptionFault" name="CustomExceptionFault" message="tns:IServiceAttCliente_SATTActualizaPlantillaEnvio_CustomExceptionFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IServiceAttCliente" type="tns:IServiceAttCliente">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HolaMundo">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/HolaMundo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTInsercionPedidoWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTInsercionPedidoWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTAddPedidoWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTAddPedidoWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTModificacionEstadoWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTModificacionEstadoWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarFechaLlegadaWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarFechaLlegadaProveedorTipoEnvioWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTConsultarFechaLlegadaProveedorTipoEnvioWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTEnvioComunicacion">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTEnvioComunicacion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTConsultarOpinionesWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTConsultarOpinionesWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTActualizaSeguimiento">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTActualizaSeguimiento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTObtenerSeguimientoWS">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTObtenerSeguimientoWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SATTActualizaPlantillaEnvio">
+      <soap:operation soapAction="http://tempuri.org/IServiceAttCliente/SATTActualizaPlantillaEnvio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="CustomExceptionFault">
+        <soap:fault use="literal" name="CustomExceptionFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServiceAttCliente">
+    <wsdl:port name="BasicHttpBinding_IServiceAttCliente" binding="tns:BasicHttpBinding_IServiceAttCliente">
+      <soap:address location="http://51.68.98.141:8112/ServiceAttCliente.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

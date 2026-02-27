@@ -1,0 +1,170 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/DefaultLayout.master"
+    AutoEventWireup="true" CodeFile="QualityFeedback.aspx.cs" Inherits="QualityFeedback" %>
+
+<%@ Register Src="UserControls/Notificador.ascx" TagName="Notificador" TagPrefix="uc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+     <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css" rel="stylesheet" type="text/css"/>
+    <style>
+        h3
+        {
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        p
+        {
+            font-size: 13px;
+            font-weight: normal;
+        }
+        
+        table
+        {
+            width: 100%;
+        }
+        
+        table tr td
+        {
+            font-size: 13px;
+            padding: 5px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        
+        .ui-accordion
+        {
+            font-family: Arial;
+            font-size: 12px;
+            border:none;
+            }
+            
+        ui-accordion-header
+        {
+            border-bottom: 1px solid #EBEBEB;
+            background: none;
+            }
+    </style>
+    
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/jquery-ui.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#accordion").accordion({ collapsible: true });
+        });
+    </script>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <uc1:Notificador ID="Notificador" runat="server" />
+    <div class="innertube">
+        <h1>
+            Estado de la información</h1>
+        <p>
+            A continuación se resumen las diferentes causas de problemas en la informacion o
+            comunicacion con los mercados para su información.</p>
+        <p>
+            <asp:Literal ID="LIT_LastUpdate" runat="server"></asp:Literal></p>
+        <div id="accordion">
+            <h3>
+                <a href="#">Productos NO Publicados.
+                    <asp:Label ID="LBL_InactiveCount" runat="server"></asp:Label></a></h3>
+            <div>
+                <p>
+                    A continuación el listado de SKU de productos que no se han cargado en el mercado
+                    activo. Esto puede deberse a que no ha subido el feed de producto o que el mercado
+                    lo ha rechazado por alguna razón. Revise el estado del ultimo feed de producto para
+                    ver mas detalles.</p>
+                <asp:Repeater ID="RPT_Inactive" runat="server" OnItemDataBound="RPT_Inactive_ItemDataBound">
+                    <HeaderTemplate>
+                        <table>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <tr>
+                            <td>
+                                <asp:Label ID="LBL_Sku" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_Name" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_Error" runat="server"></asp:Label>
+                            </td>
+                        </tr>
+                    </ItemTemplate>
+                    <FooterTemplate>
+                        </table>
+                    </FooterTemplate>
+                </asp:Repeater>
+            </div>
+            <h3>
+                <a href="#">Productos sin información relevante.
+                    <asp:Label ID="LBL_MissingInformationCount" runat="server"></asp:Label></a></h3>
+            <div>
+                <p>
+                    A continuación el listado de SKU de productos que no disponen de alguna información
+                    relevante como el Precio venta o el Mejor precio venta; esta información debería
+                    proporcionarla el mercado pero no ha sido posible obtenerla. Normalmente esta situacion
+                    indica que el producto esta inactivo o fuera de stock en el mercado.</p>
+                <asp:Repeater ID="RPT_MissingInformation" runat="server" OnItemDataBound="Repeaters_ItemDataBound">
+                    <HeaderTemplate>
+                        <table>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <tr>
+                            <td>
+                                <asp:Label ID="LBL_Sku" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_Name" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_Error" runat="server"></asp:Label>
+                            </td>
+                        </tr>
+                    </ItemTemplate>
+                    <FooterTemplate>
+                        </table>
+                    </FooterTemplate>
+                </asp:Repeater>
+            </div>
+            <h3>
+                <a href="#">Productos que han llegado el precio suelo.
+                    <asp:Label ID="LBL_ReachedLimitPriceCount" runat="server"></asp:Label></a></h3>
+            <div>
+                <p>
+                    A continuación el listado de SKU de productos que no pueden aplicar reglas de repricing
+                    debido a que su precio venta ya ha bajado hasta coincidir con el precio suelo; En
+                    caso de aplicar repricing a estos productos se provocarian perdidas en la venta.</p>
+                <asp:Repeater ID="RPT_ReachedLimitPrice" runat="server" OnItemDataBound="RPT_LimitPriceReached_ItemDataBound">
+                    <HeaderTemplate>
+                        <table>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th>Precio</th>
+                            <th>Mejor Precio</th>
+                        </tr>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <tr>
+                            <td>
+                                <asp:Label ID="LBL_Sku" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_Name" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_StandardPrice" runat="server"></asp:Label>
+                            </td>
+                            <td>
+                                <asp:Label ID="LBL_LowestPrice" runat="server"></asp:Label>
+                            </td>
+                        </tr>
+                    </ItemTemplate>
+                    <FooterTemplate>
+                        </table>
+                    </FooterTemplate>
+                </asp:Repeater>
+            </div>
+        </div>
+    </div>
+</asp:Content>

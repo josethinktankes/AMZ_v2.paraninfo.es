@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="5ee0af02-8034-4d57-bcb9-f8e81e6a5e94" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://51.68.98.141:8112/ServiceAttCliente.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ServiceAttCliente.xsd" MetadataType="Schema" ID="1e27578a-fd32-4c12-b0e7-19e468ce7173" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd1" />
+    <MetadataFile FileName="ServiceAttCliente1.xsd" MetadataType="Schema" ID="bdad34d7-d7d4-4e94-a756-1a7ceb26d53d" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd2" />
+    <MetadataFile FileName="ServiceAttCliente2.xsd" MetadataType="Schema" ID="5517bdbb-10f9-46cb-9501-3c4867345535" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd4" />
+    <MetadataFile FileName="ServiceAttCliente.disco" MetadataType="Disco" ID="e01e08f7-2102-455b-8dd9-ecfd24f4b86b" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?disco" />
+    <MetadataFile FileName="ServiceAttCliente3.xsd" MetadataType="Schema" ID="cb1feb4c-de1f-468a-872e-92bf1edc3c21" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd3" />
+    <MetadataFile FileName="ServiceAttCliente4.xsd" MetadataType="Schema" ID="93afa16a-add5-49c8-8aed-bebbb7e8fba0" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd0" />
+    <MetadataFile FileName="ServiceAttCliente.wsdl" MetadataType="Wsdl" ID="3267ef29-aa39-47fb-b212-6c64ef8331b2" SourceId="1" SourceUrl="http://51.68.98.141:8112/ServiceAttCliente.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

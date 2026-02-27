@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AMZNotificationService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/Message" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/WS_AMZ" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Data.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/System.Data" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAMZNotificationService_NewNotification_InputMessage">
+    <wsdl:part name="parameters" element="tns:NewNotification" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_NewNotification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NewNotificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_NewNotification_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q1:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetAllNotifications_InputMessage">
+    <wsdl:part xmlns:q2="http://schemas.microsoft.com/Message" name="subscriber" type="q2:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetAllNotifications_OutputMessage">
+    <wsdl:part xmlns:q3="http://schemas.microsoft.com/Message" name="GetAllNotificationsResult" type="q3:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetUpdatedProductsBySubscriber_InputMessage">
+    <wsdl:part xmlns:q4="http://schemas.microsoft.com/Message" name="subscriber" type="q4:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetUpdatedProductsBySubscriber_OutputMessage">
+    <wsdl:part xmlns:q5="http://schemas.microsoft.com/Message" name="GetUpdatedProductsBySubscriberResult" type="q5:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetUpdatedProductsBySubscriber_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q6:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_ResetAllNotifications_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetAllNotifications" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_ResetAllNotifications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetAllNotificationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_ResetAllNotifications_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q7:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProduct" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProduct_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q8:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProductNotification_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductNotification" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProductNotification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductNotificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetProductNotification_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q9:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetNotifiedProductsBySubscriber_InputMessage">
+    <wsdl:part xmlns:q10="http://schemas.microsoft.com/Message" name="subscriber" type="q10:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetNotifiedProductsBySubscriber_OutputMessage">
+    <wsdl:part xmlns:q11="http://schemas.microsoft.com/Message" name="GetNotifiedProductsBySubscriberResult" type="q11:MessageBody" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_GetNotifiedProductsBySubscriber_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q12:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_DeleteNotification_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteNotification" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_DeleteNotification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteNotificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAMZNotificationService_DeleteNotification_InvalidOperationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/WS_AMZ.Exceptions" name="detail" element="q13:InvalidOperationFault" />
+  </wsdl:message>
+  <wsdl:portType name="IAMZNotificationService">
+    <wsdl:operation name="NewNotification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAMZNotificationService/NewNotification" message="tns:IAMZNotificationService_NewNotification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAMZNotificationService/NewNotificationResponse" message="tns:IAMZNotificationService_NewNotification_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/NewNotificationInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_NewNotification_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllNotifications">
+      <wsdl:input wsaw:Action="GetAllNotifications" message="tns:IAMZNotificationService_GetAllNotifications_InputMessage" />
+      <wsdl:output wsaw:Action="GetAllNotificationsReply" message="tns:IAMZNotificationService_GetAllNotifications_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpdatedProductsBySubscriber">
+      <wsdl:input wsaw:Action="GetUpdatedProductsBySubscriber" message="tns:IAMZNotificationService_GetUpdatedProductsBySubscriber_InputMessage" />
+      <wsdl:output wsaw:Action="GetUpdatedProductsBySubscriberReply" message="tns:IAMZNotificationService_GetUpdatedProductsBySubscriber_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/GetUpdatedProductsBySubscriberInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_GetUpdatedProductsBySubscriber_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetAllNotifications">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAMZNotificationService/ResetAllNotifications" message="tns:IAMZNotificationService_ResetAllNotifications_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAMZNotificationService/ResetAllNotificationsResponse" message="tns:IAMZNotificationService_ResetAllNotifications_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/ResetAllNotificationsInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_ResetAllNotifications_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProduct" message="tns:IAMZNotificationService_GetProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProductResponse" message="tns:IAMZNotificationService_GetProduct_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProductInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_GetProduct_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductNotification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProductNotification" message="tns:IAMZNotificationService_GetProductNotification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProductNotificationResponse" message="tns:IAMZNotificationService_GetProductNotification_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/GetProductNotificationInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_GetProductNotification_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNotifiedProductsBySubscriber">
+      <wsdl:input wsaw:Action="GetNotifiedProductsBySubscriber" message="tns:IAMZNotificationService_GetNotifiedProductsBySubscriber_InputMessage" />
+      <wsdl:output wsaw:Action="GetNotifiedProductsBySubscriberReply" message="tns:IAMZNotificationService_GetNotifiedProductsBySubscriber_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/GetNotifiedProductsBySubscriberInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_GetNotifiedProductsBySubscriber_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNotification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAMZNotificationService/DeleteNotification" message="tns:IAMZNotificationService_DeleteNotification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAMZNotificationService/DeleteNotificationResponse" message="tns:IAMZNotificationService_DeleteNotification_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAMZNotificationService/DeleteNotificationInvalidOperationFaultFault" name="InvalidOperationFaultFault" message="tns:IAMZNotificationService_DeleteNotification_InvalidOperationFaultFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IAMZNotificationService" type="tns:IAMZNotificationService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="NewNotification">
+      <soap:operation soapAction="http://tempuri.org/IAMZNotificationService/NewNotification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllNotifications">
+      <soap:operation soapAction="GetAllNotifications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpdatedProductsBySubscriber">
+      <soap:operation soapAction="GetUpdatedProductsBySubscriber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ResetAllNotifications">
+      <soap:operation soapAction="http://tempuri.org/IAMZNotificationService/ResetAllNotifications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetProduct">
+      <soap:operation soapAction="http://tempuri.org/IAMZNotificationService/GetProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductNotification">
+      <soap:operation soapAction="http://tempuri.org/IAMZNotificationService/GetProductNotification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNotifiedProductsBySubscriber">
+      <soap:operation soapAction="GetNotifiedProductsBySubscriber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNotification">
+      <soap:operation soapAction="http://tempuri.org/IAMZNotificationService/DeleteNotification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="InvalidOperationFaultFault">
+        <soap:fault use="literal" name="InvalidOperationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AMZNotificationService">
+    <wsdl:port name="BasicHttpBinding_IAMZNotificationService" binding="tns:BasicHttpBinding_IAMZNotificationService">
+      <soap:address location="http://ws-amz.paraninfo.es/AMZNotificationService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

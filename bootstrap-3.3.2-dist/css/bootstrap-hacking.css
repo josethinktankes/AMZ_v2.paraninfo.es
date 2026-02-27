@@ -1,0 +1,20 @@
+﻿        .glyphicon-cloud-download, .glyphicon-education, .glyphicon-book, .glyphicon-envelope
+        {
+            font-size: 2em;
+        }
+        
+        .media
+        {
+            font-size: 0.8em;
+        }
+        
+        .navbar-default {
+              background-color: #ffffff;
+              border-color: #ffffff;
+              border-bottom: 1px solid #ebebeb;
+            }
+            
+        /*.navbar-header
+        {
+            height: 60px;
+        }*/

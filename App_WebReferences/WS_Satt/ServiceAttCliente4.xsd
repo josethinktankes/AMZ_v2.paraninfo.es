@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" />
+  <xs:element name="HolaMundo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="nombre" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HolaMundoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="HolaMundoResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTInsercionPedidoWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudInserccionPedido" nillable="true" type="q1:SolicitudInserccionPedidoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTInsercionPedidoWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTInsercionPedidoWSResult" nillable="true" type="q2:RespuestaSolicitudInsercionPedidoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTAddPedidoWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudInserccionPedido" nillable="true" type="q3:SolicitudInserccionPedidoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTAddPedidoWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTAddPedidoWSResult" nillable="true" type="q4:RespuestaSolicitudInsercionPedidoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTModificacionEstadoWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudModificacionEstado" nillable="true" type="q5:SolicitudModificacionEstadoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTModificacionEstadoWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTModificacionEstadoWSResult" nillable="true" type="q6:RespuestaSolicitudModificacionEstadoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarFechaLlegadaWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudConsultarFechaLlegada" nillable="true" type="q7:SolicitudConsultarFechaLlegadaWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarFechaLlegadaWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTConsultarFechaLlegadaWSResult" nillable="true" type="q8:RespuestaSolicitudConsultarFechaLlegadaWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarFechaLlegadaProveedorTipoEnvioWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudConsultarFechaLlegada" nillable="true" type="q9:SolicitudConsultarFechaLlegadaProveedorTipoEnvioWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarFechaLlegadaProveedorTipoEnvioWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTConsultarFechaLlegadaProveedorTipoEnvioWSResult" nillable="true" type="q10:RespuestaSolicitudConsultarFechaLlegadaWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTEnvioComunicacion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudEnvioComunicacionWS" nillable="true" type="q11:SolicitudEnvioComunicacionWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTEnvioComunicacionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTEnvioComunicacionResult" nillable="true" type="q12:RespuestaSolicitudEnvioComunicacionWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarOpinionesWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudConsultarOpiniones" nillable="true" type="q13:SolicitudConsultarOpinionesWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTConsultarOpinionesWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTConsultarOpinionesWSResult" nillable="true" type="q14:RespuestaSolicitudConsultarOpinionesWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTActualizaSeguimiento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudSeguimiento" nillable="true" type="q15:SolicitudActualizaSeguimientoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTActualizaSeguimientoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTActualizaSeguimientoResult" nillable="true" type="q16:RespuestaSolicitudActualizaSeguimientoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTObtenerSeguimientoWS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudSeguimiento" nillable="true" type="q17:SolicitudObtenerSeguimientoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTObtenerSeguimientoWSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTObtenerSeguimientoWSResult" nillable="true" type="q18:RespuestaSolicitudObtenerSeguimientoWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTActualizaPlantillaEnvio">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="solicitudPlantilla" nillable="true" type="q19:SolicitudPlantillaEnvioWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SATTActualizaPlantillaEnvioResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" minOccurs="0" name="SATTActualizaPlantillaEnvioResult" nillable="true" type="q20:RespuestaSolicitudPlantillaWS" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

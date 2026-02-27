@@ -1,0 +1,24 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/DefaultLayout.master"
+    AutoEventWireup="true" CodeFile="RefreshAllLowPrices.aspx.cs" Inherits="RefreshAllLowPrices" %>
+
+<%@ Register Src="UserControls/Notificador.ascx" TagName="Notificador" TagPrefix="uc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+<link href="Styles/ctabuttons.css" rel="stylesheet" />
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <uc1:Notificador ID="Notificador" runat="server" />
+    <div class="innertube">
+        <h1>
+            Obtener Low Price de todos los productos</h1>
+        <div class="form_detail">
+            <p>Pulse para obtener el Low Price de todos los productos</p>
+        </div>
+        <ul class="ctabuttons">
+            <li>
+                <asp:LinkButton ID="LNK_RefreshLowPrices" runat="server" CssClass="cta cta-blue" OnClick="LNK_RefreshLowPrices_Click" Text="Actualizar precios amazon"></asp:LinkButton> 
+            </li>
+        </ul>
+        <div style="clear: left;">
+        </div>
+    </div>
+</asp:Content>

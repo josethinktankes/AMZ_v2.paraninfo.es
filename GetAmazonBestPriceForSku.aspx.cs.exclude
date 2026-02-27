@@ -1,0 +1,179 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using AmazonRepricingClasses.BLL;
+using AmazonRepricingClasses.DTO;
+using AmazonRepricingClasses.Utils;
+using System.Collections;
+
+public partial class GetAmazonBestPriceForSku : System.Web.UI.Page
+{
+
+    private User _activeUser
+    {
+        get { return (User)Session["ActiveUser"]; }
+    }
+
+    private Destination _activeDestination
+    {
+        get { return (Destination)Session["ActiveDestination"]; }
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+    }
+
+    protected void LNK_GeneratePriceFeed_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            Product product = productBLL.Get(TXT_Sku.Text);
+
+            if (product != null)
+            {
+                List<Tuple<int, int, decimal>> competitorsPricesByCondition = productBLL.GetLowestPrice(TXT_Sku.Text);
+
+                decimal? lowestPrice = ProductBLL.GetLowestPriceByConditionSubCondition(competitorsPricesByCondition, product.ConditionType, product.SubConditionType);
+
+                product.LowPrice = lowestPrice;
+
+                decimal activeExchangeRatio = Currency.GetCurrencyExchangeRatio(_activeUser.Seller.Currency, _activeDestination.Currency);
+                if ((activeExchangeRatio > (_activeDestination.ExchangeRatio + decimal.Parse("0,20"))) || (activeExchangeRatio < (_activeDestination.ExchangeRatio - decimal.Parse("0,20"))))
+                {
+                    activeExchangeRatio = _activeDestination.ExchangeRatio.Value;
+                }
+                decimal? myBestPrice = productBLL.GetBestPriceForProduct(product, activeExchangeRatio);
+                decimal limitPrice;
+
+                decimal shippingCosts = ShippingCostsBLL.GetShippingCosts(product.Detail.Weight, _activeDestination.PackageWeight.Value, Constants.Countries.EEUU, _activeDestination.ShippingPrice.Value);
+
+                limitPrice = ProductBLL.CalculateLowPriceLimit(product.Detail.Price.Value, product.Detail.Tax.Value, product.Detail.LowPriceLimitPercent.Value, shippingCosts, activeExchangeRatio, _activeDestination);
+
+
+                Notificador.Mostrar("Precio suelo: " + limitPrice + " | Precio venta: " + myBestPrice.Value + " | Mejor precio amazon: " + lowestPrice.Value);
+
+            }
+            else
+            {
+                Notificador.Mostrar("El producto con SKU '" + TXT_Sku.Text + "' no existe en su catalogo de productos");
+            }
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.ToString());
+        }
+    }
+
+    protected void LNK_GetBestPrice_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            Product product = productBLL.Get(TXT_Sku.Text);
+
+            if (product != null)
+            {
+                List<Tuple<int, int, decimal>> competitorsPricesByCondition = productBLL.GetLowestPrice(TXT_Sku.Text);
+
+                decimal? lowestPrice = ProductBLL.GetLowestPriceByConditionSubCondition(competitorsPricesByCondition, product.ConditionType, product.SubConditionType);
+                
+                product.LowPrice = lowestPrice;
+
+                decimal activeExchangeRatio = Currency.GetCurrencyExchangeRatio(_activeUser.Seller.Currency, _activeDestination.Currency);
+                if ((activeExchangeRatio > (_activeDestination.ExchangeRatio + decimal.Parse("0,20"))) || (activeExchangeRatio < (_activeDestination.ExchangeRatio - decimal.Parse("0,20"))))
+                {
+                    activeExchangeRatio = _activeDestination.ExchangeRatio.Value;
+                }
+                decimal? myBestPrice = productBLL.GetBestPriceForProduct(product, activeExchangeRatio);
+                decimal limitPrice;
+
+                decimal shippingCosts = ShippingCostsBLL.GetShippingCosts(product.Detail.Weight, _activeDestination);
+
+                limitPrice = ProductBLL.CalculateLowPriceLimit(product.Detail.Price.Value, product.Detail.Tax.Value, product.Detail.LowPriceLimitPercent.Value, shippingCosts, activeExchangeRatio, _activeDestination);
+                
+
+                Notificador.Mostrar("Precio suelo: " + limitPrice + " | Precio venta: " + myBestPrice.Value + " | Mejor precio amazon: " + lowestPrice.Value);
+
+            }
+            else
+            {
+                Notificador.Mostrar("El producto con SKU '" + TXT_Sku.Text + "' no existe en su catalogo de productos");
+            }
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.ToString());
+        }
+    }
+
+    protected void LNK_GetBestPriceList_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            string uiResponse = string.Empty;
+
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            List<string> skus = TXT_Skus.Text.Split(';').ToList();
+
+            Hashtable prices = productBLL.GetLowestPrice(skus);
+
+
+            foreach (string sku in skus)
+            {
+                Product product = productBLL.Get(sku);
+
+                if (product != null)
+                {
+                    List<Tuple<int, int, decimal>> competitorsPricesByCondition = productBLL.GetLowestPrice(sku);
+
+                    decimal? lowestPrice = ProductBLL.GetLowestPriceByConditionSubCondition(competitorsPricesByCondition, product.ConditionType, product.SubConditionType);
+
+                    decimal activeExchangeRatio = Currency.GetCurrencyExchangeRatio(_activeUser.Seller.Currency, _activeDestination.Currency);
+                    if ((activeExchangeRatio > (_activeDestination.ExchangeRatio + decimal.Parse("0,20"))) || (activeExchangeRatio < (_activeDestination.ExchangeRatio - decimal.Parse("0,20"))))
+                    {
+                        activeExchangeRatio = _activeDestination.ExchangeRatio.Value;
+                    }
+
+                    if (lowestPrice == (decimal)0)
+                    {
+                        // No hay mas precio en amazon para el SKU que nuestro propio precio. Somos el unico vendedor del producto
+
+                        prices[sku] = (product.Detail.Price + _activeDestination.ShippingPrice) * activeExchangeRatio;
+                    }
+                    
+                    product.LowPrice = lowestPrice;
+
+                    
+                    decimal? myBestPrice = productBLL.GetBestPriceForProduct(product, activeExchangeRatio);
+                    decimal limitPrice;
+
+                    limitPrice = ProductBLL.CalculateLowPriceLimit(product.Detail.Price.Value, _activeDestination.ShippingPrice.Value, product.Detail.LowPriceLimitPercent.Value, activeExchangeRatio, _activeDestination.AmazonCommission.Value, _activeDestination.AmazonTransportPayment.Value);
+
+                    uiResponse += "SKU: " + sku + " - Precio suelo: " + limitPrice + " | Precio venta: " + myBestPrice.Value + " | Mejor precio amazon: " + lowestPrice.Value + "<br/>";
+                    //Notificador.Mostrar("Precio suelo: " + limitPrice + " | Precio venta: " + myBestPrice.Value + " | Mejor precio amazon: " + lowestPrice.Value);
+
+                }
+                else
+                {
+                    uiResponse += "El producto con SKU '" + TXT_Sku.Text + "' no existe en su catalogo de productos<br/>";
+                    //Notificador.Mostrar("El producto con SKU '" + TXT_Sku.Text + "' no existe en su catalogo de productos");
+                }
+                
+            }
+
+            Notificador.Mostrar(uiResponse);
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.ToString());
+        }
+    }
+}

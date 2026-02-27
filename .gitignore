@@ -1,0 +1,6 @@
+Uploads\processed*/
+
+*.csv
+*.pdf
+/Images.rar
+/Images.zip

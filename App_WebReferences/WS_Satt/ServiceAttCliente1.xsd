@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WcfServiceAttCliente" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://51.68.98.141:8112/ServiceAttCliente.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/TT_SAttCliente" />
+  <xs:complexType name="CustomException">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomException" nillable="true" type="tns:CustomException" />
+  <xs:complexType name="SolicitudInserccionPedidoWS">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q1:SolicitudInserccionPedido" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudInserccionPedidoWS" nillable="true" type="tns:SolicitudInserccionPedidoWS" />
+  <xs:complexType name="RespuestaSolicitudInsercionPedidoWS">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q2:RespuestaSolicitudInsercionPedido" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudInsercionPedidoWS" nillable="true" type="tns:RespuestaSolicitudInsercionPedidoWS" />
+  <xs:complexType name="SolicitudModificacionEstadoWS">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q3:SolicitudModificacionEstado" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudModificacionEstadoWS" nillable="true" type="tns:SolicitudModificacionEstadoWS" />
+  <xs:complexType name="RespuestaSolicitudModificacionEstadoWS">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q4:RespuestaSolicitudModificacionEstado" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudModificacionEstadoWS" nillable="true" type="tns:RespuestaSolicitudModificacionEstadoWS" />
+  <xs:complexType name="SolicitudConsultarFechaLlegadaWS">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q5:SolicitudConsultarFechaLlegada" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarFechaLlegadaWS" nillable="true" type="tns:SolicitudConsultarFechaLlegadaWS" />
+  <xs:complexType name="RespuestaSolicitudConsultarFechaLlegadaWS">
+    <xs:sequence>
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q6:RespuestaSolicitudConsultarFechaLlegada" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudConsultarFechaLlegadaWS" nillable="true" type="tns:RespuestaSolicitudConsultarFechaLlegadaWS" />
+  <xs:complexType name="SolicitudConsultarFechaLlegadaProveedorTipoEnvioWS">
+    <xs:sequence>
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q7:SolicitudConsultarFechaLlegadaProveedorTipoEnvio" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarFechaLlegadaProveedorTipoEnvioWS" nillable="true" type="tns:SolicitudConsultarFechaLlegadaProveedorTipoEnvioWS" />
+  <xs:complexType name="SolicitudEnvioComunicacionWS">
+    <xs:sequence>
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q8:SolicitudEnvioComunicacion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudEnvioComunicacionWS" nillable="true" type="tns:SolicitudEnvioComunicacionWS" />
+  <xs:complexType name="RespuestaSolicitudEnvioComunicacionWS">
+    <xs:sequence>
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q9:RespuestaSolicitudEnvioComunicacion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudEnvioComunicacionWS" nillable="true" type="tns:RespuestaSolicitudEnvioComunicacionWS" />
+  <xs:complexType name="SolicitudConsultarOpinionesWS">
+    <xs:sequence>
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q10:SolicitudConsultarOpiniones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudConsultarOpinionesWS" nillable="true" type="tns:SolicitudConsultarOpinionesWS" />
+  <xs:complexType name="RespuestaSolicitudConsultarOpinionesWS">
+    <xs:sequence>
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q11:RespuestaSolicitudConsultarOpiniones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudConsultarOpinionesWS" nillable="true" type="tns:RespuestaSolicitudConsultarOpinionesWS" />
+  <xs:complexType name="SolicitudActualizaSeguimientoWS">
+    <xs:sequence>
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q12:SolicitudActualizaSeguimiento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudActualizaSeguimientoWS" nillable="true" type="tns:SolicitudActualizaSeguimientoWS" />
+  <xs:complexType name="RespuestaSolicitudActualizaSeguimientoWS">
+    <xs:sequence>
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q13:RespuestaSolicitudActualizaSeguimiento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudActualizaSeguimientoWS" nillable="true" type="tns:RespuestaSolicitudActualizaSeguimientoWS" />
+  <xs:complexType name="SolicitudObtenerSeguimientoWS">
+    <xs:sequence>
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q14:SolicitudObtenerSeguimiento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudObtenerSeguimientoWS" nillable="true" type="tns:SolicitudObtenerSeguimientoWS" />
+  <xs:complexType name="RespuestaSolicitudObtenerSeguimientoWS">
+    <xs:sequence>
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q15:RespuestaSolicitudObtenerSeguimiento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudObtenerSeguimientoWS" nillable="true" type="tns:RespuestaSolicitudObtenerSeguimientoWS" />
+  <xs:complexType name="SolicitudPlantillaEnvioWS">
+    <xs:sequence>
+      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Solicitud" nillable="true" type="q16:SolicitudPlantillaEnvio" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SolicitudPlantillaEnvioWS" nillable="true" type="tns:SolicitudPlantillaEnvioWS" />
+  <xs:complexType name="RespuestaSolicitudPlantillaWS">
+    <xs:sequence>
+      <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/TT_SAttCliente" minOccurs="0" name="Respuesta" nillable="true" type="q17:RespuestaSolicitudPlantilla" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RespuestaSolicitudPlantillaWS" nillable="true" type="tns:RespuestaSolicitudPlantillaWS" />
+</xs:schema>

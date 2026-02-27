@@ -1,0 +1,205 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using AmazonRepricingClasses.BLL;
+using AmazonRepricingClasses.DTO;
+using AmazonRepricingClasses.Utils;
+
+public partial class QualityFeedback : System.Web.UI.Page
+{
+    private User _activeUser
+    {
+        get { return (User)Session["ActiveUser"]; }
+    }
+
+    private Destination _activeDestination
+    {
+        get { return (Destination)Session["ActiveDestination"]; }
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            AnalizeInactiveProducts();
+            AnalizeActiveProducts();
+        }
+    }
+
+    private void AnalizeActiveProducts()
+    {
+        try
+        {
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            List<Product> products = productBLL.ListAll(Constants.ProductStates.ACTIVE);
+
+            List<Product> productsMissingInformation = new List<Product>();
+            List<Product> productsReachedLimitPrice = new List<Product>(); 
+
+            if (products != null && products.Count > 0)
+            {
+                foreach (Product product in products)
+                { 
+                    // Missing Information
+                    if (product.StandardPrice == null || product.LowPrice == null || product.StandardPrice.Value == 0 || product.LowPrice.Value == 0)
+                    {
+                        productsMissingInformation.Add(product);
+                        continue;
+                    }
+
+                    // Reached limit price
+
+                    decimal limitPrice;
+
+                    limitPrice = ProductBLL.CalculateLowPriceLimit(product.Detail.Price.Value, _activeDestination.ShippingPrice.Value, product.Detail.LowPriceLimitPercent.Value, decimal.Parse(Session["ActiveExchangeRatio"].ToString()));
+                    
+                    if (product.StandardPrice == limitPrice || (product.StandardPrice.Value - limitPrice) < _activeDestination.RepricingStretch.Value)
+                    {
+                        productsReachedLimitPrice.Add(product);
+                        continue;
+                    }
+                }
+
+                RPT_MissingInformation.DataSource = productsMissingInformation;
+                RPT_MissingInformation.DataBind();
+
+                RPT_ReachedLimitPrice.DataSource = productsReachedLimitPrice;
+                RPT_ReachedLimitPrice.DataBind();
+
+               
+            }
+
+            LBL_MissingInformationCount.Text = string.Format("( {0} productos )", productsMissingInformation.Count);
+            LBL_ReachedLimitPriceCount.Text = string.Format("( {0} productos )", productsReachedLimitPrice.Count);
+
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.Message);
+        }
+    }
+
+
+    private void AnalizeInactiveProducts()
+    {
+        try
+        {
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            List<Product> products = productBLL.ListAll(Constants.ProductStates.INACTIVE);
+
+            RPT_Inactive.DataSource = products;
+            RPT_Inactive.DataBind();
+
+            LBL_InactiveCount.Text = string.Format("( {0} productos )", products.Count);
+
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.Message);
+        }
+    }
+
+    protected void RPT_Inactive_ItemDataBound(Object Sender, RepeaterItemEventArgs e)
+    {
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            Product product = (Product)e.Item.DataItem;
+            try
+            {
+
+
+                Label LBL_Sku = (Label)e.Item.FindControl("LBL_Sku");
+                Label LBL_Name = (Label)e.Item.FindControl("LBL_Name");
+                Label LBL_Error = (Label)e.Item.FindControl("LBL_Error");
+
+                LBL_Sku.Text = product.Sku;
+                LBL_Name.Text = product.Detail.Name;
+
+                int? lastProductExecutionId = new ExecutionBLL().GetLastExecution(Constants.ExecutionTypes.PRODUCT);
+
+                if(lastProductExecutionId != null)
+                {
+                    string responseText = new ExecutionItemBLL().Get(product.Sku, lastProductExecutionId.Value).ResponseText;
+                    LBL_Error.Text = responseText.Substring(0, responseText.Length < 50 ? responseText.Length : 50);
+                    LBL_Error.ToolTip = responseText;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+    protected void Repeaters_ItemDataBound(Object Sender, RepeaterItemEventArgs e)
+    {
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            Product product = (Product)e.Item.DataItem;
+            try
+            {
+                
+
+                Label LBL_Sku = (Label)e.Item.FindControl("LBL_Sku");
+                Label LBL_Name = (Label)e.Item.FindControl("LBL_Name");
+                Label LBL_Error = (Label)e.Item.FindControl("LBL_Error");
+
+                LBL_Sku.Text = product.Sku;
+                LBL_Name.Text = product.Detail.Name;
+
+                if (product.StandardPrice == null || product.StandardPrice.Value == 0)
+                {
+                    LBL_Error.Text = "StandardPrice no disponible";
+                }
+
+                if (product.LowPrice == null || product.LowPrice.Value == 0)
+                {
+                    LBL_Error.Text = "LowPrice no disponible";
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+    protected void RPT_LimitPriceReached_ItemDataBound(Object Sender, RepeaterItemEventArgs e)
+    {
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            Product product = (Product)e.Item.DataItem;
+            try
+            {
+
+
+                Label LBL_Sku = (Label)e.Item.FindControl("LBL_Sku");
+                Label LBL_Name = (Label)e.Item.FindControl("LBL_Name");
+                Label LBL_StandardPrice = (Label)e.Item.FindControl("LBL_StandardPrice");
+                Label LBL_LowestPrice = (Label)e.Item.FindControl("LBL_LowestPrice");
+
+                LBL_Sku.Text = product.Sku;
+                LBL_Name.Text = product.Detail.Name;
+
+                if (product.StandardPrice != null)
+                {
+                    LBL_StandardPrice.Text = product.StandardPrice.Value.ToString() + " " + _activeDestination.Currency;
+                }
+
+                if (product.LowPrice != null)
+                {
+                    LBL_LowestPrice.Text = product.LowPrice.Value.ToString() + " " + _activeDestination.Currency;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+}

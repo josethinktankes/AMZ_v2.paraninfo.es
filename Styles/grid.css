@@ -1,0 +1,127 @@
+﻿        .grid_results table
+        {
+            
+            text-align: center;
+            text-indent: 5px;
+            border: none;
+            border-bottom: none;
+        }
+        
+        
+        .grid_results table tr th
+        {
+            margin: 0;
+            padding: 6px 0 6px 0;
+            color: #000;
+            font-size: 10px;
+            font-family: Arial;
+        }
+        
+        .grid_results table tr td
+        {
+            margin: 0;
+            padding: 6px 0 6px 0;
+            color: #000000;
+            font-size: 10px;
+            font-family: Arial;
+            border: none;
+            border-bottom: 1px solid #eeeeee;
+        }
+        
+        .grid_results table tr td.left_align
+        {
+            text-align: left;
+            padding-left: 15px;
+        }
+
+.activo
+{
+    color:Green;
+    }
+
+.inactivo
+{
+    color: Red;    
+}
+
+.grid_resume
+{
+    display: table; 
+    width: 100%;   
+    border-top: 2px solid #999;
+    margin-top: 20px;
+}
+
+.grid_resume_sections
+{
+    display: table-row;
+    
+}
+
+.grid_resume_section
+{
+    font-size: 14px;
+    display: table-cell;
+    padding: 10px;    
+    border-right: 1px solid #CCC;
+}
+
+.grid_resume_section:first-child
+{
+    border-left: 1px solid #CCC;
+}
+
+.grid_resume_section span
+{
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.grid_resume_section span.info
+{
+    font-size: 14px;
+    font-weight: normal;
+    color: #999;
+}
+
+.simple_searcher
+{
+	float: right;
+}
+
+
+.searcher_filters
+{
+	border: 1px solid #999;
+	
+	padding:5px;
+	height: 1%;
+	
+}
+
+.searcher_filters input[type="text"]
+{
+	font-size: 12px;
+	height:28px;
+	margin-top: 3px;
+}
+
+.searcher_filters select
+{
+	margin-right: 8px;
+	height: 28px;	
+	font-size: 12px;
+	margin-top: 0px;
+}
+
+.search_criteria_results
+{
+	
+	
+	font-weight: bold;	
+}
+
+.search_criteria_results span
+{
+		
+}

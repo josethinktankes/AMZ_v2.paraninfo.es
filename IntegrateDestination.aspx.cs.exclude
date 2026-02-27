@@ -1,0 +1,470 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using AmazonRepricingClasses.BLL;
+using AmazonRepricingClasses.DTO;
+using AmazonRepricingClasses.Utils;
+using System.Xml;
+
+
+public partial class IntegrateDestination : System.Web.UI.Page
+{
+    private User _activeUser
+    {
+        get { return (User)Session["ActiveUser"]; }
+    }
+
+    private Destination _activeDestination
+    {
+        get { return (Destination)Session["ActiveDestination"]; }
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            Initialize();
+        }
+    }
+
+    private void Initialize()
+    {
+        LoadFeedTypes();
+        LoadProviders();
+    }
+
+    private void LoadStatusOptions(int? selectedOption)
+    {
+        ListItem estadoItem;
+        DDL_Status.Items.Clear();
+
+        estadoItem = new ListItem("Todos los estados", "-1");
+        DDL_Status.Items.Add(estadoItem);
+
+        estadoItem = new ListItem("Publicado", Constants.ProductStates.ACTIVE.ToString());
+        DDL_Status.Items.Add(estadoItem);
+
+        estadoItem = new ListItem("No publicado", Constants.ProductStates.INACTIVE.ToString());
+        DDL_Status.Items.Add(estadoItem);
+
+        if (selectedOption != null)
+        {
+            DDL_Status.SelectedValue = selectedOption.ToString();
+        }
+    }
+
+    private void LoadFeedTypes()
+    {
+        ListItem item;
+        DDL_FeedType.Items.Clear();
+
+        item = new ListItem("INVENTARIO", Constants.ExecutionTypes.INVENTORY.ToString());
+        DDL_FeedType.Items.Add(item);
+
+        item = new ListItem("PRODUCTO", Constants.ExecutionTypes.PRODUCT.ToString());
+        DDL_FeedType.Items.Add(item);
+
+        DDL_FeedType_SelectedIndexChanged(this, new EventArgs());
+    }
+
+    protected void DDL_FeedType_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        switch (int.Parse(DDL_FeedType.SelectedValue))
+        {
+            case Constants.ExecutionTypes.INVENTORY:
+                {
+                    // Bloquear el desplegable Estado a PUBLICADOS
+                    LoadStatusOptions(Constants.ProductStates.ACTIVE);
+                    DDL_Status.Enabled = false;
+                    break;
+                }
+            case Constants.ExecutionTypes.PRODUCT:
+                {
+                    DDL_Status.Enabled = true;
+                    LoadStatusOptions(null);
+                    
+                    break;
+                }
+        }
+    }
+
+    private void LoadProviders()
+    {
+        try
+        {
+            List<Provider> providers = new ProviderBLL().List(_activeUser.Seller.Id);
+            DDL_Providers.Items.Clear();
+
+            if (providers != null && providers.Count > 0)
+            {
+                DDL_Providers.DataTextField = "Name";
+                DDL_Providers.DataValueField = "Name";
+
+                DDL_Providers.DataSource = providers;
+                DDL_Providers.DataBind();
+            }
+            
+            DDL_Providers.Items.Insert(0, new ListItem("Todos los proveedores", "-1"));
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar("Error al cargar los proveedores. " + ex.Message);   
+        }
+    }
+
+    protected void LNK_CalculateFeedSize_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            int searchResultCount = productBLL.SearchResultPages(string.Empty, GetSelectedStatus(), GetSelectedProvider());
+
+            Notificador.Mostrar(searchResultCount + " productos cumplen las condiciones.");
+
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.Message);
+        }
+    }
+
+
+    private int? GetSelectedStatus()
+    {
+        if (DDL_Status.SelectedValue == "-1")
+            return null;
+        else
+            return int.Parse(DDL_Status.SelectedValue);
+    }
+
+    private string GetSelectedProvider()
+    {
+        if (DDL_Providers.SelectedValue == "-1")
+            return string.Empty;
+        else
+            return DDL_Providers.SelectedValue;
+    }
+
+    protected void LNK_SendSelectedFeed_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            
+                switch (int.Parse(DDL_FeedType.SelectedValue))
+                {
+                    case Constants.ExecutionTypes.PRODUCT:
+                        {
+                            if (GenerateProductFeed())
+                            {
+                                Notificador.Mostrar("La información se ha procesado y trasmitido a " + _activeDestination.Name + ". Una vez amazon reciba y procese la informacion, se notificará a amazon automaticamente la información de inventario y a continuación la información de precio periodicamente.");
+                            }
+                            break;
+                        }
+                    case Constants.ExecutionTypes.INVENTORY:
+                        {
+                            Notificador.Mostrar("Funcionalidad aun no disponible");
+                            //if (GenerateProductFeed())
+                            //{
+                            //    Notificador.Mostrar("La información se ha procesado y trasmitido a " + _activeDestination.Name + ". Una vez amazon reciba y procese los cambios la información de inventario de los productos seleccionados será actualizada.");
+                            //}
+                            break;
+                        }
+                }
+            
+
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar(ex.Message);
+        }
+    }
+
+
+    private bool GenerateProductFeed()
+    {
+        try
+        {
+            int itemsPerFeed = Configuration.GetIntValue("ItemsPerFeed");
+
+            ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+
+            // Se obtienen los productos a procesar segun los filtros seleccionados
+            List<Product> selectedproducts = productBLL.Search(string.Empty, GetSelectedStatus(), GetSelectedProvider());
+
+            if (selectedproducts != null && selectedproducts.Count > 0)
+            {
+                while (selectedproducts.Count > 0)
+                {
+                    List<Product> productsOnCurrentFeed = new List<Product>();
+
+                    if (selectedproducts.Count <= itemsPerFeed)
+                    {
+                        productsOnCurrentFeed.AddRange(selectedproducts.GetRange(0, selectedproducts.Count));
+                        selectedproducts.RemoveRange(0, selectedproducts.Count);
+
+                        SendProductFeed(productsOnCurrentFeed, _activeUser.Seller, _activeDestination);
+                    }
+                    else
+                    {
+                        productsOnCurrentFeed.AddRange(selectedproducts.GetRange(0, itemsPerFeed));
+                        selectedproducts.RemoveRange(0, itemsPerFeed);
+
+                        SendProductFeed(productsOnCurrentFeed, _activeUser.Seller, _activeDestination);
+                    }
+                }
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar("Error en el envio de feed. " + ex.Message);
+        }
+        return false;
+    }
+
+    private void SendProductFeed(List<Product> products, Seller seller, Destination destination)
+    {
+        try
+        {
+            string fileName = "products_" + seller.Id + "_" + destination.Id + "_" + DateTime.Now.ToString("ddMMyyyyHHmmss") + ".xml";
+            string filePathName = AmazonRepricingClasses.Utils.Configuration.GetValue("tempPath") + "\\" + fileName;
+            XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+            writer.Formatting = Formatting.Indented;
+
+            AmazonFeedsBLL.GetProductFeed(writer, fileName, products, seller, destination);
+
+            writer.Flush();
+            writer.Close();
+
+            Functions.MoveFile(AmazonRepricingClasses.Utils.Configuration.GetValue("tempPath"), destination.AMTUOutgoingPath, "\\" + fileName);
+        }
+        catch (Exception ex)
+        {
+            Notificador.Mostrar("Error en el envio de feed. " + ex.Message);
+        }
+    }
+
+
+
+    //protected void LNK_GetProductFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "products_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        AmazonFeedsBLL.GetProductFeed(writer, fileName, _activeUser.Seller, _activeDestination);
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+    //protected void LNK_GetProductInactiveFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "products_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        List<Product> inactiveProducts = new ProductBLL(_activeUser.Seller, _activeDestination).ListAll(Constants.ProductStates.INACTIVE);
+
+    //        AmazonFeedsBLL.GetProductFeed(writer, fileName, inactiveProducts, _activeUser.Seller, _activeDestination);
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+
+    
+    //protected void LNK_GetInventoryFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "inventory_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        AmazonFeedsBLL.GetInventoryFeed(writer, fileName, _activeUser.Seller, _activeDestination);
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+    //protected void LNK_GetInventoryInactiveFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "inventory_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        List<Product> inactiveProducts = new ProductBLL(_activeUser.Seller, _activeDestination).ListAll(Constants.ProductStates.INACTIVE);
+
+    //        AmazonFeedsBLL.GetInventoryFeed(writer, fileName, inactiveProducts, _activeUser.Seller, _activeDestination);
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+
+
+    //protected void LNK_GetImageFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "image_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        AmazonFeedsBLL.GetImageFeed(writer, fileName, _activeUser.Seller, _activeDestination);
+
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+    //protected void LNK_GetImageInactiveFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string fileName = "image_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        List<Product> inactiveProducts = new ProductBLL(_activeUser.Seller, _activeDestination).ListAll(Constants.ProductStates.INACTIVE);
+    //        AmazonFeedsBLL.GetImageFeed(writer, fileName, inactiveProducts, _activeUser.Seller, _activeDestination);
+
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+
+    //protected void LNK_GetPriceFeed_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        Notificador.Mostrar("Esta opcion manual se ha deshabilitado ya que existe un daemon encargardo de esta tarea que se ejecuta continuamente.");
+
+
+    //        // Se actualizan los precios
+
+    //        ProductBLL productBLL = new ProductBLL(_activeUser.Seller, _activeDestination);
+    //        List<Product> products = productBLL.ListAll(Constants.ProductStates.ACTIVE);
+
+    //        if (products == null || products.Count == 0)
+    //        {
+    //            Notificador.Mostrar("No dispone aún de productos integrados con el mercado. Realice una carga de datos de Productos e Inventario al menos antes de cargar precios.");
+    //        }
+    //        else
+    //        {
+    //            foreach (Product product in products)
+    //            {
+    //                List<Tuple<int, int, decimal>> competitorsPricesByCondition = productBLL.GetLowestPrice(product.Sku);
+
+    //                product.LowPrice  = ProductBLL.GetLowestPriceByConditionSubCondition(competitorsPricesByCondition, product.ConditionType, product.SubConditionType); 
+                    
+
+    //                if (product.LowPrice != null && product.LowPrice.Value != 0)
+    //                {
+    //                    productBLL.UpdateLowPrice(product.Sku, product.LowPrice.Value);
+
+    //                    product.StandardPrice = productBLL.GetBestPriceForProduct(product, (decimal)Session["ActiveExchangeRatio"]);
+
+    //                    if (product.StandardPrice != null && product.StandardPrice.Value != 0)
+    //                    {
+    //                        productBLL.UpdateStandardPrice(product.Sku, product.StandardPrice.Value);
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    product.StandardPrice = productBLL.GetBestPriceForProduct(product, (decimal)Session["ActiveExchangeRatio"]);
+    //                    if (product.StandardPrice != null && product.StandardPrice.Value != 0)
+    //                    {
+    //                        productBLL.UpdateStandardPrice(product.Sku, product.StandardPrice.Value);
+
+    //                        productBLL.UpdateLowPrice(product.Sku, product.StandardPrice.Value); 
+    //                    }
+    //                }
+    //            }
+    //        }
+
+    //        // Se genera el fichero
+    //        string fileName = "price_" + _activeUser.Seller.Id + "_" + _activeDestination.Id + "_" + DateTime.Now.Millisecond + ".xml";
+    //        string filePathName = _activeDestination.AMTUOutgoingPath + "\\" + fileName;
+    //        XmlTextWriter writer = new XmlTextWriter(filePathName, System.Text.Encoding.UTF8);
+    //        writer.Formatting = Formatting.Indented;
+
+    //        AmazonFeedsBLL.GetPriceFeed(writer, fileName, _activeUser.Seller, _activeDestination);
+
+    //        writer.Flush();
+    //        writer.Close();
+
+    //        Notificador.Mostrar("El fichero se ha generado correctamente y se ha informado al mercado correspondiente para que actualice la informacion.");
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Notificador.Mostrar(ex.Message);
+    //    }
+    //}
+}

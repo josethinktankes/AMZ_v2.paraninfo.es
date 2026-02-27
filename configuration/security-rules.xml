@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<security-rules>
+  <application name="/AmazonRepricing/"/>
+  <login-form path="Default.aspx"/>
+  <restricted-areas>
+    <area path="/Default.aspx" access="public">
+      <allow user-type="*"/>
+    </area>
+    
+  
+  <area path="/NotifyProductToExternalSystem.aspx" access="private"  login-form="Default.aspx">
+    <allow user-type="0"/>
+  </area>
+
+  <area path="/ListIncompleteProducts.aspx" access="private"  login-form="Default.aspx">
+    <allow user-type="0"/>
+  </area>
+
+    <area path="/IncompleteProductsReport.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+    
+    <area path="/DeleteIncompleteProducts.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/DeleteIncompleteProductsHandler.ashx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+  <area path="/ImportProductsForAllDestinations.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ImportProductsForAllDestinations.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+    
+    <area path="/ImportWeightForAllDestinations.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/EditProvider.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/NewProvider.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ListProviders.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ListOrders.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/EditOrder.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+    
+    <area path="/EditDestination.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+
+    <area path="/ImportProducts.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/IntegrateDestination.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ListDestinations.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ListExecutions.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ListProducts.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/LimitPriceReachedProducts.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/UnPublishedProducts.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+    
+    <area path="/RefreshAllLowPrices.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+
+    <area path="/ViewExecution.aspx" access="private"  login-form="Default.aspx">
+      <allow user-type="0"/>
+    </area>
+  </restricted-areas>
+</security-rules>
+

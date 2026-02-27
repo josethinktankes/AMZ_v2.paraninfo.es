@@ -1,0 +1,34 @@
+﻿table.materiales
+{
+    }
+
+table.materiales th
+{
+    text-align: left;    
+}
+
+table.materiales td.botonera
+{
+    text-align: right;
+    padding-top: 8px;    
+}
+
+table.materiales input[type=text]
+{
+    font-size: 11px;
+    height: 20px;
+    width: 250px;   
+    color: #666; 
+}
+
+table.materiales input[type=text].largo
+{
+    width: 100%;    
+}
+
+table.materiales select
+{
+    height: 20px;
+    font-size: 11px;
+    color: #666; 
+}

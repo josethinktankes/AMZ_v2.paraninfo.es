@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1e8c9584-1cdc-4327-90e2-9679b7eee043" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://ws-amz.paraninfo.es/AMZNotificationService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AMZNotificationService.wsdl" MetadataType="Wsdl" ID="b2ee22a7-1768-40d4-a11a-f2e21ce46e6a" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?wsdl" />
+    <MetadataFile FileName="AMZNotificationService.disco" MetadataType="Disco" ID="d7f84ccc-bced-44db-8262-b9631d97e92f" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?disco" />
+    <MetadataFile FileName="AMZNotificationService.xsd" MetadataType="Schema" ID="63c0c9ea-88db-4faf-a557-865ea3f27ecb" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd4" />
+    <MetadataFile FileName="AMZNotificationService1.xsd" MetadataType="Schema" ID="ac3eabe9-2248-42c3-8460-e300cff78814" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd5" />
+    <MetadataFile FileName="AMZNotificationService2.xsd" MetadataType="Schema" ID="8f1e4a83-a06b-451c-a656-04e8e8326c92" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd6" />
+    <MetadataFile FileName="AMZNotificationService3.xsd" MetadataType="Schema" ID="69e99561-e8e8-4ed4-af9b-cf6b453b3d35" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd7" />
+    <MetadataFile FileName="AMZNotificationService4.xsd" MetadataType="Schema" ID="da5e9ec9-99d1-47d7-bb38-e0dd9850da71" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd0" />
+    <MetadataFile FileName="AMZNotificationService5.xsd" MetadataType="Schema" ID="de8baa66-efec-494e-aaba-7e78c876dc28" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd1" />
+    <MetadataFile FileName="AMZNotificationService6.xsd" MetadataType="Schema" ID="4f5943b5-d39d-4730-b5b7-3133ff8f93e4" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd2" />
+    <MetadataFile FileName="AMZNotificationService7.xsd" MetadataType="Schema" ID="8a969e21-0b8d-47cb-a9e6-8ceff03b26de" SourceId="1" SourceUrl="http://ws-amz.paraninfo.es/AMZNotificationService.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

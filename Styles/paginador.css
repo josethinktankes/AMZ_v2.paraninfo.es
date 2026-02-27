@@ -1,0 +1,41 @@
+﻿DIV.paginacion
+{
+    margin-top: 10px;
+    padding-left: 10px;
+    }
+
+.paginacion UL
+{
+    
+}
+    
+.paginacion UL LI
+{
+    display: inline;
+    margin-right: 12px;
+}
+
+.paginacion UL LI A
+{
+    color: #1122CC;
+    text-decoration: none;
+}
+
+.paginacion UL LI A:hover
+{
+    color: #1122CC;
+    text-decoration: underline;
+}
+
+.paginacion UL LI A:visited
+{
+    color: #1122CC;
+    text-decoration: none;
+}
+
+.paginacion SPAN.resumen-paginacion
+{
+    font-size: 11px;
+    color: #666;
+    margin-top: 10px;
+}
